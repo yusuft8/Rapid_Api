@@ -3,7 +3,7 @@
 using System.Text.Json;
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class NewsWidgetViewComponent : ViewComponent
+    public class NewsWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
         public async Task<IViewComponentResult> InvokeAsync()
         {
@@ -14,7 +14,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://google-news13.p.rapidapi.com/latest?lr=tr-TR"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "google-news13.p.rapidapi.com" },
     },
             };

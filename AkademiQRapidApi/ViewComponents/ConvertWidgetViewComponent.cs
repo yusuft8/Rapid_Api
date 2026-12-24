@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class ConvertWidgetViewComponent : ViewComponent
+    public class ConvertWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
         public async Task<IViewComponentResult> InvokeAsync(decimal amount = 1)
         {
@@ -18,7 +18,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://fast-price-exchange-rates.p.rapidapi.com/api/v1/convert?amount=1&base_currency=TRY&quote_currency=USD,BTC,GBP,JPY,CAD,AUD,CHF,EUR"),
                 Headers =
         {
-            { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+            { "x-rapidapi-key", configuration["RapidApi:Key"] },
             { "x-rapidapi-host", "fast-price-exchange-rates.p.rapidapi.com" },
         },
             };

@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class BitcoinController : Controller
+    public class BitcoinController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> IndexAsync()
         {
@@ -16,7 +16,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://binance43.p.rapidapi.com/ticker/24hr"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "binance43.p.rapidapi.com" },
     },
             };

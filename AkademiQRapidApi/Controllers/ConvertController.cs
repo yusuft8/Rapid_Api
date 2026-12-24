@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class ConvertController : Controller
+    public class ConvertController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index(float amount = 1)
         {
@@ -24,7 +24,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://fast-price-exchange-rates.p.rapidapi.com/api/v1/convert?amount=1&base_currency=TRY&quote_currency=USD%2CBTC%2CGBP%2CJPY%2CCAD%2CAUD%2CCHF%2CEUR"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "fast-price-exchange-rates.p.rapidapi.com" },
     },
             };

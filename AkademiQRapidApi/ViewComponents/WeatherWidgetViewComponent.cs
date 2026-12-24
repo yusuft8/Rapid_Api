@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace AkademiQRapidApi.ViewComponents
 
 {
-    public class WeatherWidgetViewComponent : ViewComponent
+    public class WeatherWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
 
         public async Task<IViewComponentResult> InvokeAsync()
@@ -16,7 +16,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://open-weather13.p.rapidapi.com/city?city=Istanbul&lang=TR"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "open-weather13.p.rapidapi.com" },
     },
             };

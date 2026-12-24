@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class RecipeWidgetViewComponent : ViewComponent
+    public class RecipeWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
 
         public async Task<IViewComponentResult> InvokeAsync()
@@ -17,7 +17,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/random?tags=vegetarian%2Cdessert&number=1"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "spoonacular-recipe-food-nutrition-v1.p.rapidapi.com" },
     },
             };

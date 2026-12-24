@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class FootballScoreWidgetViewComponent : ViewComponent
+    public class FootballScoreWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
 
         public async Task<IViewComponentResult> InvokeAsync()
@@ -15,7 +15,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://free-api-live-football-data.p.rapidapi.com/football-current-live"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "free-api-live-football-data.p.rapidapi.com" },
     },
             };

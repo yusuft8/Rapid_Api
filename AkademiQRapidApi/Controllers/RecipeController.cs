@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class RecipeController : Controller
+    public class RecipeController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index()
         {
@@ -16,7 +16,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://spoonacular-recipe-food-nutrition-v1.p.rapidapi.com/recipes/random?tags=vegetarian%2Cdessert&number=1"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "spoonacular-recipe-food-nutrition-v1.p.rapidapi.com" },
     },
             };

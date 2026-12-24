@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class GasWidgetViewComponent : ViewComponent
+    public class GasWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
 
             public async Task<IViewComponentResult> InvokeAsync()
@@ -19,7 +19,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://gas-price.p.rapidapi.com/europeanCountries"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "gas-price.p.rapidapi.com" },
     },
             };

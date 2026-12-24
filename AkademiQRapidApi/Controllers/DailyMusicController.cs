@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class DailyMusicController : Controller
+    public class DailyMusicController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index()
         {
@@ -17,8 +17,8 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://spotify81.p.rapidapi.com/top_200_tracks?country=TR&period=daily"),
                 Headers =
                 {
-                    // DİKKAT: Buradaki boşluğu kendi RapidAPI anahtarınızla doldurmalısınız
-                    { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+                    // Anahtar koda yazılmaz: dotnet user-secrets veya RapidApi__Key ortam değişkeninden okunur
+                    { "x-rapidapi-key", configuration["RapidApi:Key"] },
                     { "x-rapidapi-host", "spotify81.p.rapidapi.com" },
                 },
             };

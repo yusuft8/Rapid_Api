@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class DailyFilmWidgetViewComponent : ViewComponent
+    public class DailyFilmWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
         public async Task<IViewComponentResult> InvokeAsync() 
         {
@@ -17,7 +17,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri("https://rottentomato.p.rapidapi.com/?name=Tangerines"),
                 Headers =
     {
-        { "x-rapidapi-key", "a587c278cfmsh772574fdc79a834p178403jsna5ef07f7ed59" },
+        { "x-rapidapi-key", configuration["RapidApi:RottenTomatoKey"] },
         { "x-rapidapi-host", "rottentomato.p.rapidapi.com" },
     },
             };

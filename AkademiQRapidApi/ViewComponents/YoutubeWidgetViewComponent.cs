@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.ViewComponents
 {
-    public class YoutubeWidgetViewComponent : ViewComponent
+    public class YoutubeWidgetViewComponent(IConfiguration configuration) : ViewComponent
     {
         public async Task<IViewComponentResult> InvokeAsync(string id)
         {
@@ -20,7 +20,7 @@ namespace AkademiQRapidApi.ViewComponents
                 RequestUri = new Uri($"https://youtube-mp36.p.rapidapi.com/dl?id={id}"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "youtube-mp36.p.rapidapi.com" },
     },
             };

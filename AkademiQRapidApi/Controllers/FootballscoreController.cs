@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class FootballscoreController : Controller
+    public class FootballscoreController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index()
         {
@@ -15,7 +15,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://free-api-live-football-data.p.rapidapi.com/football-current-live"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "free-api-live-football-data.p.rapidapi.com" },
     },
             };

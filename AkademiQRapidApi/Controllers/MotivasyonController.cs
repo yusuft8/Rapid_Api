@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 using System.Text.Json;
 namespace AkademiQRapidApi.Controllers
 {
-    public class MotivasyonController : Controller
+    public class MotivasyonController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index()
         {
@@ -16,7 +16,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://quotes-api12.p.rapidapi.com/quotes"),
                 Headers =
     {
-        { "x-rapidapi-key", "073f074a6cmshfd75741e3ecc8bfp1af40fjsna762b5697ae4" },
+        { "x-rapidapi-key", configuration["RapidApi:Key"] },
         { "x-rapidapi-host", "quotes-api12.p.rapidapi.com" },
     },
             };

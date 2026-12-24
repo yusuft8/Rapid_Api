@@ -6,7 +6,7 @@ using System.Text.Json;
 
 namespace AkademiQRapidApi.Controllers
 {
-    public class DailyFilmController : Controller
+    public class DailyFilmController(IConfiguration configuration) : Controller
     {
         public async Task<IActionResult> Index()
         {
@@ -19,7 +19,7 @@ namespace AkademiQRapidApi.Controllers
                 RequestUri = new Uri("https://rottentomato.p.rapidapi.com/today-recomendations"),
                 Headers =
     {
-        { "x-rapidapi-key", "a587c278cfmsh772574fdc79a834p178403jsna5ef07f7ed59" },
+        { "x-rapidapi-key", configuration["RapidApi:RottenTomatoKey"] },
         { "x-rapidapi-host", "rottentomato.p.rapidapi.com" },
     },
             };
